@@ -1,19 +1,21 @@
 #!/usr/bin/env python3
-"""Generate Beets Bears' mod menu icon: a bear's face, and the beetroot that wins it over.
+"""Generate Beets Bears' mod menu icon: a brown bear's head, ears and all, and the beetroot that
+wins it over.
 
-The face is cut from the mod's own brown bear texture, found through the model that lays it out. It is inset on forest green rather
-than filled to the edges: a head cropped flush is a brown square at listing size, and the
-ground is what gives the ears and muzzle an outline.
+The head is cut from the mod's own brown bear texture, found through the model that lays it out:
+the front of the head, the muzzle standing out of it and the two round ears over it. The old icon
+left the ears off, and without them the face was a brown square at listing size. On forest green,
+with the beetroot held out at its jaw.
 
-Pure stdlib PNG reader and writer (zlib + struct) so it runs without Pillow, the same
-script generated art approach as the rest of the suite. Deterministic: re-running produces
-identical bytes.
+Pure stdlib PNG reader and writer (zlib + struct) so it runs without Pillow, the same script
+generated art approach as the rest of the suite. Deterministic: re-running produces identical
+bytes. Source pixels are scaled nearest neighbour, never smoothed.
 
 Usage: python3 generate_icon.py [path/to/minecraft.jar]
 """
 
+
 import glob
-import json
 import os
 import struct
 import sys
@@ -21,14 +23,13 @@ import zipfile
 import zlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, "src/main/resources/assets/beets-bears-justfatlard/icon.png")
 
 CLEAR = (0, 0, 0, 0)
 _JAR = None
 
 
 def minecraft_version():
-    """The version this mod targets, so the sprite is cut from the same jar the
+    """The version this mod targets, so the icon is cut from the same jar the
     mod is built against rather than whatever happens to be cached."""
     path = os.path.join(HERE, "gradle.properties")
     if not os.path.exists(path):
@@ -148,7 +149,8 @@ def decode_png(data):
                     row.append((r, g, b, a))
                 else:
                     v = value * 255 // mask
-                    row.append((v, v, v, 255))
+                    key = trns and (trns[0] << 8 | trns[1]) == value
+                    row.append((v, v, v, 0 if key else 255))
             pixels.append(row)
         return pixels
 
@@ -160,11 +162,15 @@ def decode_png(data):
             if ctype == 6:
                 row.append(tuple(out[i:i + 4]))
             elif ctype == 2:
-                row.append((out[i], out[i + 1], out[i + 2], 255))
+                rgb = bytes(out[i:i + 3])
+                key = trns and bytes(trns[1::2]) == rgb
+                row.append((out[i], out[i + 1], out[i + 2], 0 if key else 255))
             elif ctype == 4:
                 row.append((out[i], out[i], out[i], out[i + 1]))
             elif ctype == 0:
-                row.append((out[i], out[i], out[i], 255))
+                # A grey image's tRNS names one grey level that is clear: iron_ingot.png uses it.
+                key = trns and trns[1] == out[i]
+                row.append((out[i], out[i], out[i], 0 if key else 255))
             else:
                 r, g, b = palette[out[i] * 3:out[i] * 3 + 3]
                 a = trns[out[i]] if trns and out[i] < len(trns) else 255
@@ -196,23 +202,9 @@ def scale(pixels, n):
     """Nearest neighbour only: these are pixel textures, never smooth them."""
     return [[px for px in row for _ in range(n)] for row in pixels for _ in range(n)]
 
-
-def blank(size=16):
-    return [[CLEAR] * size for _ in range(size)]
-
-
-def stamp(sprite, art, left, top):
-    """Lay art onto the sprite at (left, top); transparent source pixels leave
-    the sprite alone."""
-    for y, row in enumerate(art):
-        for x, px in enumerate(row):
-            if px[3] and 0 <= top + y < len(sprite) and 0 <= left + x < len(sprite[0]):
-                sprite[top + y][left + x] = px
-    return sprite
-
-
-def crop(pixels, left, top, width, height):
-    return [row[left:left + width] for row in pixels[top:top + height]]
+def shade(px, factor):
+    return (min(255, int(px[0] * factor)), min(255, int(px[1] * factor)),
+            min(255, int(px[2] * factor)), px[3])
 
 
 
@@ -222,19 +214,35 @@ def here(path):
         return decode_png(f.read())
 
 
-def sample(pixels, width, height):
-    """Nearest neighbour to any size, up or down. Pixel art is never smoothed."""
-    src_h, src_w = len(pixels), len(pixels[0])
-    return [[pixels[y * src_h // height][x * src_w // width] for x in range(width)]
-            for y in range(height)]
+def paste(canvas, sprite, left, top):
+    """Lay sprite over canvas, skipping its clear pixels and anything off the edge."""
+    for y, row in enumerate(sprite):
+        for x, px in enumerate(row):
+            if px[3] > 0 and 0 <= top + y < len(canvas) and 0 <= left + x < len(canvas[0]):
+                canvas[top + y][left + x] = px
 
 
-def fill(colour, size=16):
-    return [[colour] * size for _ in range(size)]
+def tint(pixels, colour):
+    """Biome tint, the way the game applies it: multiply the grey texture by the colour."""
+    return [[(px[0] * colour[0] // 255, px[1] * colour[1] // 255, px[2] * colour[2] // 255, px[3])
+             for px in row] for row in pixels]
 
+
+def fill(colour, width, height):
+    return [[colour] * width for _ in range(height)]
+
+
+import json
+
+OUT = os.path.join(HERE, "src/main/resources/assets/beets-bears-justfatlard/icon.png")
+TEXTURE = "src/main/resources/assets/beets-bears-justfatlard/textures/entity/brown_bear.png"
+MODEL = "src/main/resources/assets/beets-bears-justfatlard/pandorical/entity_models/brown_bear.json"
 
 FOREST = (46, 78, 42, 255)
-MODEL = "src/main/resources/assets/beets-bears-justfatlard/pandorical/entity_models/brown_bear.json"
+
+
+def crop(pixels, left, top, width, height):
+    return [row[left:left + width] for row in pixels[top:top + height]]
 
 
 def front(cube):
@@ -245,25 +253,35 @@ def front(cube):
     return u + d, v + d, w, h
 
 
-def face(bear):
-    """The brown bear's face as it is seen: the front of its head with the front of its muzzle laid
-    over it where the muzzle sits. Read from the model generate_textures.py wrote, so wherever that
-    puts the head on the sheet, this finds it. Drawn at twice size first, because the muzzle sits
-    half a pixel off the head's grid."""
+def head():
+    """The bear's head as it is seen from the front, on a grid of half pixels because the muzzle
+    and ears sit half a pixel off the head's: ears first, then the head over where they meet it,
+    then the muzzle. Every cube is read from the model, so this follows wherever
+    generate_textures.py puts the head on the sheet."""
+    bear = here(TEXTURE)
     with open(os.path.join(HERE, MODEL)) as f:
-        head, muzzle = json.load(f)["parts"]["head"]["cubes"][:2]
-    out = scale(crop(bear, *front(head)), 2)
-    left = round((muzzle["origin"][0] - head["origin"][0]) * 2)
-    top = round((muzzle["origin"][1] - head["origin"][1]) * 2)
-    return stamp(out, scale(crop(bear, *front(muzzle)), 2), left, top)
+        cubes = json.load(f)["parts"]["head"]["cubes"]
+    skull, muzzle, ears = cubes[0], cubes[1], cubes[2:]
+    left = min(c["origin"][0] for c in cubes)
+    top = min(c["origin"][1] for c in cubes)
+    right = max(c["origin"][0] + c["size"][0] for c in cubes)
+    bottom = max(c["origin"][1] + c["size"][1] for c in cubes)
+    out = fill(CLEAR, round((right - left) * 2), round((bottom - top) * 2))
+    for cube in ears + [skull, muzzle]:
+        face = crop(bear, *front(cube))
+        if cube.get("mirror"):
+            face = [row[::-1] for row in face]
+        paste(out, scale(face, 2), round((cube["origin"][0] - left) * 2),
+              round((cube["origin"][1] - top) * 2))
+    return out
 
 
 def build_icon():
-    sprite = fill(FOREST)
-    bear = here("src/main/resources/assets/beets-bears-justfatlard/textures/entity/brown_bear.png")
-    stamp(sprite, sample(face(bear), 12, 11), 2, 2)
-    stamp(sprite, sample(vanilla("item/beetroot.png"), 7, 7), 9, 9)
-    return scale(sprite, 8)
+    icon = fill(FOREST, 128, 128)
+    paste(icon, scale(head(), 5), 4, 6)
+    paste(icon, scale(vanilla("item/beetroot.png"), 4), 68, 66)
+    return icon
+
 
 if __name__ == "__main__":
     icon = build_icon()
