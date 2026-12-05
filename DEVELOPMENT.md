@@ -66,9 +66,10 @@ own egg, an untouched polar bear, a polar bear sent to a vanilla client and the 
 Pandorical one, drawn by the polar bear's renderer. It also saves a bear exactly as 1.0.x did, a
 tagged polar bear with the old size modifier, hurt, named and settled, and reads it back the way a
 chunk does, to check it returns as the right bear with nothing lost and the size applied once.
-`BearsPictured` stands a polar, a black and a brown bear in a row with a cub of each, and takes them
-from the side, three-quarters, the front, each one close, and up on their hind legs; the pictures
-land in `build/run/clientGameTest/screenshots`, and with `-Ppictures` in `screenshots/` too.
+`BearsPictured` runs only with `-Ppictures`: it stands a polar, a black and a brown bear in a row
+with a cub of each, and takes them from the side, three-quarters, the front, each one close, up on
+their hind legs and at dusk; the pictures land in `screenshots/` and
+`build/run/clientGameTest/screenshots`.
 
 ## What to check by hand
 

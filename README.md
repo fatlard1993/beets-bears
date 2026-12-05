@@ -38,6 +38,8 @@ A command that looks for polar bears no longer finds them; ask for the bear by i
 
 **Hold either one out to a bear and it settles.** It lets go of whatever anger it was carrying, stops guarding its cubs against you, and will not start a fight. The honey bottle leaves its glass behind, the way drinking one does.
 
+Hand one a beetroot and you earn *Bears. Beets. Battlestar Galactica.*
+
 It is not taming. A quieted bear does not follow you, does not wait where you put it, and is not yours. It simply stops being a problem.
 
 **Hit it and the deal is off.** A bear that kept trusting you through being attacked would be a toy, not a bear. A black bear goes back to keeping its distance; a brown bear goes back to being a brown bear.
