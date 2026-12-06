@@ -3,6 +3,9 @@
 		"Black bears in the woods and brown bears in the conifers, built out of the polar bear the game already has. Hold out honey or a beetroot and a bear stops meaning you harm."
 	],
 	"versions": {
+		"1.1.6": [
+			"Builds against Fabric API 0.168.0 and Loader 0.20.1, the suite's pin."
+		],
 		"1.1.5": [
 			"A mod menu icon: the brown bear's head with its ears on, and a beetroot held out at its jaw."
 		],
