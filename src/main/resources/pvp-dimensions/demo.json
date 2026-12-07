@@ -1,5 +1,6 @@
 {
   "demo": {
+    "guide": { "name": "Old Bruin", "disguise": "minecraft:polar_bear" },
     "name": "Beets Bears",
     "icon": "beets-bears-justfatlard:brown_bear_spawn_egg",
     "about": [
