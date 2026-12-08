@@ -126,7 +126,7 @@ public final class Bears {
 	private static Item egg(Kind kind, EntityType<ForestBear> type) {
 		return new SpawnEggItem(new Item.Properties()
 			.setId(ResourceKey.create(Registries.ITEM, id(kind.id() + "_spawn_egg")))
-			.spawnEgg(type));
+			.spawns(type));
 	}
 
 	private static Identifier id(String path) {
