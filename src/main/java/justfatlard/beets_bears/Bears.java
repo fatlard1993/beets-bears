@@ -22,6 +22,7 @@ import net.minecraft.world.entity.SpawnPlacementTypes;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
@@ -152,10 +153,9 @@ public final class Bears {
 			PandoricalApi.content().registerItem(eggId.toString(), new ItemRegistration());
 		}
 
-		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.SPAWN_EGGS).register(output -> {
-			output.accept(BLACK_BEAR_SPAWN_EGG);
-			output.accept(BROWN_BEAR_SPAWN_EGG);
-		});
+		// Among vanilla's wild animals, which the tab keeps alphabetical: after the bee, before the fox
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.SPAWN_EGGS).register(output ->
+			output.insertAfter(Items.BEE_SPAWN_EGG, BLACK_BEAR_SPAWN_EGG, BROWN_BEAR_SPAWN_EGG));
 	}
 
 	/**

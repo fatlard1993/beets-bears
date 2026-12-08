@@ -10,7 +10,8 @@
 		"fabric-client-gametest": [
 			"justfatlard.beets_bears.gametest.SmokeTest",
 			"justfatlard.beets_bears.gametest.BearsAreTheirOwnAnimals",
-			"justfatlard.beets_bears.gametest.BearsPictured"
+			"justfatlard.beets_bears.gametest.BearsPictured",
+			"justfatlard.beets_bears.gametest.CreativeTabPlacing"
 		]
 	},
 	"depends": {
