@@ -2,11 +2,7 @@
 
 Black bears in the woods and brown bears in the conifers, built out of the polar bear the game already has. Hold out honey or a beetroot and a bear will stop meaning you harm.
 
-## What This Mod Does
-
 The game has exactly one bear, and it lives on the ice. Every forest in the world is empty of the one animal that ought to be the reason you look over your shoulder in it. This puts a bear in the woods, a bigger one in the pines, and gives you something to do about it other than kill it.
-
-Server-side; Pandorical carries the client's half.
 
 ## The Three Bears
 
@@ -20,20 +16,6 @@ Size is not only for the look of it: a bear's health goes with its size, so the 
 
 **A bear is what it was born.** A polar bear that wanders south into a forest is a polar bear a long way from home, not a black bear, and a black bear that wanders onto the ice stays a black bear. Cubs are whatever their parents were, wherever they are born, and a black bear and a brown bear will not breed with each other.
 
-## Two New Animals, On The Polar Bear's Bones
-
-The black bear and the brown bear are animals of their own, `beets-bears-justfatlard:black_bear` and `beets-bears-justfatlard:brown_bear`, and underneath each one is the polar bear's own code. They stand on their hind legs, swim, panic in fire and raise cubs exactly as polar bears do, because that is the code they run. What they add is their size, their shape and coat, and their temper.
-
-A client with Pandorical draws each one with a body and coat of its own. The black bear is the slighter animal: still heavy-set, but flat across the back, with tall ears and a long, straight muzzle in tan, which is the thing to look for across a clearing. The brown bear carries a hump over its shoulders that stands higher than its head, a broad face with a short muzzle, small round ears at the corners of its head, a coat that is dark on the legs and belly and pale along the back, and long pale claws on its front feet. Both walk and rear up exactly as a polar bear does, because it is the polar bear's own animation moving them. A cub is its parent drawn small.
-
-A client without it is shown a plain polar bear in its place, at the right size, because the size is the game's own scale attribute and every client reads that.
-
-A command that looks for polar bears no longer finds them; ask for the bear by its own name. Anything that changes what a polar bear drops still changes what they drop, because each bear's loot is the polar bear's loot.
-
-**An egg each.** The creative spawn egg tab has a **Black Bear Spawn Egg** and a **Brown Bear Spawn Egg**, and the Polar Bear Spawn Egg is the polar bear's again. Used on a grown bear, an egg hatches a cub of that bear, the way every spawn egg in the game does. The animals are introduced by their own names wherever the game says one, and a death message reads *Black Bear* or *Brown Bear* even on a client that has never heard of this mod.
-
-**Bears from an older world come along.** Before this, a black or brown bear was a polar bear wearing a `black_bear` or `brown_bear` tag. The first time one of those loads, it comes back as the bear it was meant to be: same spot, same health, same age, same name, still settled if you had settled it, still yours if it was yours.
-
 ## Honey, Or A Beetroot
 
 **Hold either one out to a bear and it settles.** It lets go of whatever anger it was carrying, stops guarding its cubs against you, and will not start a fight. The honey bottle leaves its glass behind, the way drinking one does.
@@ -43,6 +25,14 @@ Hand one a beetroot and you earn *Bears. Beets. Battlestar Galactica.*
 It is not taming. A quieted bear does not follow you, does not wait where you put it, and is not yours. It simply stops being a problem.
 
 **Hit it and the deal is off.** A bear that kept trusting you through being attacked would be a toy, not a bear. A black bear goes back to keeping its distance; a brown bear goes back to being a brown bear.
+
+## What One Looks Like
+
+Underneath, each bear is the polar bear's own code. They stand on their hind legs, swim, panic in fire and raise cubs exactly as polar bears do, because that is the code they run. What they add is their size, their shape and coat, and their temper.
+
+The black bear is the slighter animal: still heavy-set, but flat across the back, with tall ears and a long, straight muzzle in tan, which is the thing to look for across a clearing. The brown bear carries a hump over its shoulders that stands higher than its head, a broad face with a short muzzle, small round ears at the corners of its head, a coat that is dark on the legs and belly and pale along the back, and long pale claws on its front feet. Both walk and rear up exactly as a polar bear does, because it is the polar bear's own animation moving them. A cub is its parent drawn small.
+
+**An egg each.** The creative spawn egg tab has a **Black Bear Spawn Egg** and a **Brown Bear Spawn Egg**, and the Polar Bear Spawn Egg is the polar bear's again. Used on a grown bear, an egg hatches a cub of that bear, the way every spawn egg in the game does. The animals are introduced by their own names wherever the game says one, and a death message reads *Black Bear* or *Brown Bear* even on a client that has never heard of this mod.
 
 ## Keeping One
 
@@ -70,16 +60,28 @@ Bears are rarer than the animals you farm and rarer than wolves, and come alone 
 
 They spawn by the ordinary animal rule, grass and daylight, which is the same rule a polar bear falls back on anywhere outside the ice. Polar bear spawns are left exactly as they were.
 
-## Pandorical
+## For server owners
+
+Server-side; Pandorical carries the client's half.
+
+### Two New Animals
+
+The black bear and the brown bear are animals of their own, `beets-bears-justfatlard:black_bear` and `beets-bears-justfatlard:brown_bear`, and underneath each one is the polar bear's own code.
+
+A command that looks for polar bears no longer finds them; ask for the bear by its own name. Anything that changes what a polar bear drops still changes what they drop, because each bear's loot is the polar bear's loot.
+
+**Bears from an older world come along.** Before this, a black or brown bear was a polar bear wearing a `black_bear` or `brown_bear` tag. The first time one of those loads, it comes back as the bear it was meant to be: same spot, same health, same age, same name, still settled if you had settled it, still yours if it was yours.
+
+### Pandorical
 
 Pandorical is required on the server; the mod will not load without it. It is what tells a client to draw each new bear with its own body and coat, and what sends a polar bear in its place to a client that cannot draw it.
 
-**Without Pandorical client-side**, a player still meets the bears, and they are still the right size, the right temper, carry the right drops and go by the right names. They are simply all polar bears to look at, because the client was never handed the bodies or the coats. Nothing breaks; the bears are just harder to tell apart.
+**Without Pandorical client-side**, a Java game cannot join: the bears and their eggs are new to the game, and the server's registry check turns away a game that lacks them. A Bedrock player let in through [Pandorical Geyser](https://github.com/fatlard1993/pandorical-geyser) still meets the bears, and they are still the right size, the right temper, carry the right drops and go by the right names. They are simply all polar bears to look at, because a plain polar bear at the right size is what is sent in their place: the size is the game's own scale attribute, and every client reads that.
 
-## Development
+### Development
 
 Installing and the art pipeline are in [DEVELOPMENT.md](DEVELOPMENT.md).
 
-## License
+### License
 
 MIT, see [LICENSE](LICENSE).
