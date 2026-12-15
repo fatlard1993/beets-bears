@@ -36,7 +36,7 @@ The black bear is the slighter animal: still heavy-set, but flat across the back
 
 ## Keeping One
 
-With [better-companions](https://github.com/fatlard1993/better-companions) installed, the same two foods will also make a bear yours - held out while **crouching**, which is that mod's gesture for keeping an animal, against this mod's standing gesture for calming one. From there it is a companion like any other: it follows, it waits, it wears armour, it comes when whistled for.
+With [better-companions](https://github.com/fatlard1993/better-companions) installed, the same two foods will also make a bear yours: held out while **crouching**, which is that mod's gesture for keeping an animal, against this mod's standing gesture for calming one. From there it is a companion like any other: it follows, it waits, it wears armour, it comes when whistled for.
 
 Salmon still works too, and still reads as the thing a bear is best known for wanting. Honey and beetroot are a second way in rather than a replacement.
 
