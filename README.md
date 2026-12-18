@@ -16,53 +16,18 @@ The game has exactly one bear, and it lives on the ice. Every forest in the worl
 | Brown Bear | taiga, snowy taiga, both old growth taigas, grove, windswept forest | a quarter larger | a polar bear's temper, cubs and all |
 | Polar Bear | unchanged | unchanged | unchanged |
 
-Size is not only for the look of it: a bear's health goes with its size, so the brown bear that looks harder to kill is harder to kill, and the black bear that looks slighter is slighter.
+## What it does
 
-**A bear is what it was born.** A polar bear that wanders south into a forest is a polar bear a long way from home, not a black bear, and a black bear that wanders onto the ice stays a black bear. Cubs are whatever their parents were, wherever they are born, and a black bear and a brown bear will not breed with each other.
+- **Hold out honey or a beetroot and a bear settles.** It lets go of whatever anger it was carrying, stops guarding its cubs against you, and will not start a fight. Hit it and the deal is off.
+- **It is not taming.** With [better-companions](https://github.com/fatlard1993/better-companions) installed, the same two foods held out while crouching will also make a bear yours.
+- **A bear is what it was born.** Cubs are whatever their parents were, and a black bear and a brown bear will not breed with each other.
+- **Without [lets-cook](https://github.com/fatlard1993/lets-cook), a bear drops beef**; with it, that mod butchers them.
 
-## Honey, or a beetroot
+## Learn more
 
-**Hold either one out to a bear and it settles.** It lets go of whatever anger it was carrying, stops guarding its cubs against you, and will not start a fight. The honey bottle leaves its glass behind, the way drinking one does.
-
-Hand one a beetroot and you earn *Bears. Beets. Battlestar Galactica.*
-
-It is not taming. A quieted bear does not follow you, does not wait where you put it, and is not yours. It simply stops being a problem.
-
-**Hit it and the deal is off.** A bear that kept trusting you through being attacked would be a toy, not a bear. A black bear goes back to keeping its distance; a brown bear goes back to being a brown bear.
-
-## What one looks like
-
-Underneath, each bear is the polar bear's own code. They stand on their hind legs, swim, panic in fire and raise cubs exactly as polar bears do, because that is the code they run. What they add is their size, their shape and coat, and their temper.
-
-The black bear is the slighter animal: still heavy-set, but flat across the back, with tall ears and a long, straight muzzle in tan, which is the thing to look for across a clearing. The brown bear carries a hump over its shoulders that stands higher than its head, a broad face with a short muzzle, small round ears at the corners of its head, a coat that is dark on the legs and belly and pale along the back, and long pale claws on its front feet. A cub is its parent drawn small.
-
-**An egg each.** The creative spawn egg tab has a **Black Bear Spawn Egg** and a **Brown Bear Spawn Egg**, and the Polar Bear Spawn Egg is the polar bear's again. Used on a grown bear, an egg hatches a cub of that bear, the way every spawn egg in the game does. The animals are introduced by their own names wherever the game says one, and a death message reads *Black Bear* or *Brown Bear* even on a client that has never heard of this mod.
-
-## Keeping one
-
-With [better-companions](https://github.com/fatlard1993/better-companions) installed, the same two foods will also make a bear yours: held out while **crouching**, which is that mod's gesture for keeping an animal, against this mod's standing gesture for calming one. From there it is a companion like any other: it follows, it waits, it wears armour, it comes when whistled for.
-
-Salmon still works too, and still reads as the thing a bear is best known for wanting. Honey and beetroot are a second way in rather than a replacement.
-
-Without better-companions there is no taming here at all: this mod quiets bears, and keeping them is that mod's job.
-
-## Looking at one
-
-With [block-tip](https://github.com/fatlard1993/block-tip) installed, the card says what to do about the bear in front of you: a wild one reads *Honey or a beetroot to settle*, and one you have already settled reads *Settled*. It names the bear by itself, since each is its own animal with its own name, and credits this mod for the black and the brown.
-
-## Meat
-
-**With [lets-cook](https://github.com/fatlard1993/lets-cook) installed, this mod stays out of it.** That mod already butchers a polar bear properly: a lean cut with fat on it, sized by Looting, cooked if the animal burned. The black and brown bears drop whatever a polar bear drops, so its work covers them without being asked.
-
-**Without it, a bear drops beef**, because vanilla gives a polar bear nothing but the fish in its stomach and a forest full of bears you have no reason to hunt is a strange thing to add. A black bear gives one or two, a brown bear two or three. Cubs drop nothing.
-
-Only one of the two mods is ever the one deciding, so there is no install where you get both lots.
-
-## Spawning
-
-Bears are rarer than the animals you farm and rarer than wolves, and come alone or in pairs. They are added to the biomes above and nothing is taken away, so every animal that lived in those woods before still does.
-
-They spawn by the ordinary animal rule, grass and daylight, which is the same rule a polar bear falls back on anywhere outside the ice. Polar bear spawns are left exactly as they were.
+- [The bears](docs/bears.md): size and health, what each bear looks like, their spawn eggs, and where and how often they spawn.
+- [Settling and keeping a bear](docs/settling.md): honey and beetroot, keeping one with better-companions, and what [block-tip](https://github.com/fatlard1993/block-tip) says about one.
+- [Meat](docs/meat.md): what a bear drops, with lets-cook and without it.
 
 ## For server owners
 
