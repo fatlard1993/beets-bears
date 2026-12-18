@@ -1,6 +1,6 @@
 # Beets Bears
 
-<a href="https://fatlard1993.github.io/ender-index/mod/github/fatlard1993/beets-bears"><img src="https://fatlard1993.github.io/ender-index/badge.svg" alt="Listed on ender index" height="20"></a>
+<a href="https://fatlard1993.github.io/ender-index/mod/github/fatlard1993/beets-bears"><img src="https://fatlard1993.github.io/ender-index/badge.svg" alt="Get it on ender index"></a>
 
 Black bears in the woods and brown bears in the conifers, built out of the polar bear the game already has. Hold out honey or a beetroot and a bear will stop meaning you harm.
 
