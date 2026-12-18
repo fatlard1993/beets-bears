@@ -1,5 +1,7 @@
 # Beets Bears
 
+<a href="https://fatlard1993.github.io/ender-index/mod/github/fatlard1993/beets-bears"><img src="https://fatlard1993.github.io/ender-index/badge.svg" alt="Listed on ender index" height="20"></a>
+
 Black bears in the woods and brown bears in the conifers, built out of the polar bear the game already has. Hold out honey or a beetroot and a bear will stop meaning you harm.
 
 The game has exactly one bear, and it lives on the ice. Every forest in the world is empty of the one animal that ought to be the reason you look over your shoulder in it. This puts a bear in the woods, a bigger one in the pines, and gives you something to do about it other than kill it.
