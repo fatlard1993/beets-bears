@@ -11,6 +11,7 @@ import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerConnection;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
+import net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptions;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntitySpawnReason;
@@ -26,8 +27,9 @@ import net.minecraft.world.phys.Vec3;
  * hind legs, which is where a body that did not fit the polar bear's animation would come apart,
  * and once at dusk, where a black bear that was only a black shape would vanish.
  *
- * <p>The shots land in build/run/clientGameTest/screenshots, and with {@code -Ppictures} in this
- * repo's screenshots/ too.
+ * <p>The shots land in build/run/clientGameTest/screenshots. The three-quarter view is the
+ * readme's, taken as {@code bears}, and with {@code -Ppictures} lands in this repo's screenshots/
+ * too; the rest stay in the run folder.
  */
 public final class BearsPictured implements FabricClientGameTest {
 
@@ -85,12 +87,12 @@ public final class BearsPictured implements FabricClientGameTest {
 			// the cubs in front stand below their parents in the frame rather than across them.
 			turn(server, bears, 90F);
 			Pictures.look(server, centre.add(0, 1.6, 16), centre.add(0, 0.8, 0));
-			shoot(context, connection, "bears-side");
+			take(context, connection, "bears-side");
 
 			// Three-quarters from the front.
 			turn(server, bears, 40F);
 			Pictures.look(server, centre.add(0, 1.2, 16), centre.add(0, 0.8, 0));
-			shoot(context, connection, "bears-three-quarter");
+			shoot(context, connection, "bears");
 
 			// Each bear close: square on from the front at about its own eye height, then from
 			// three-quarters, so the face, the ears and the coat can be seen.
@@ -100,10 +102,10 @@ public final class BearsPictured implements FabricClientGameTest {
 				double back = i == 2 ? 9 : i == 1 ? 7 : 8;
 				turn(server, bears, 0F);
 				Pictures.look(server, at.add(0, -0.7, back), at.add(0, 0.9, 0));
-				shoot(context, connection, "bears-front-" + names[i]);
+				take(context, connection, "bears-front-" + names[i]);
 				double angle = Math.toRadians(40);
 				Pictures.look(server, at.add(-Math.sin(angle) * back, -0.2, Math.cos(angle) * back), at.add(0, 0.8, 0));
-				shoot(context, connection, "bears-close-" + names[i]);
+				take(context, connection, "bears-close-" + names[i]);
 			}
 
 			// Up on their hind legs, as a polar bear stands to warn and to strike.
@@ -115,17 +117,17 @@ public final class BearsPictured implements FabricClientGameTest {
 			});
 			context.waitTicks(20);
 			Pictures.look(server, centre.add(0, 0.6, 16), centre.add(0, 1.3, 0));
-			shoot(context, connection, "bears-standing");
+			take(context, connection, "bears-standing");
 			turn(server, bears, 90F);
 			Pictures.look(server, centre.add(0, 0.6, 16), centre.add(0, 1.3, 0));
-			shoot(context, connection, "bears-standing-side");
+			take(context, connection, "bears-standing-side");
 			// Each standing bear close and square from the side, from behind the row so no cub is in
 			// the way: where every part lands in the pose, against the polar bear's.
 			for (int i = 0; i < 3; i++) {
 				Vec3 at = new Vec3(x + 0.5 + ALONG[i], y, z + 0.5);
 				double back = i == 2 ? 11 : i == 0 ? 9.5 : 7.5;
 				Pictures.look(server, at.add(0, 0.2, -back), at.add(0, i == 1 ? 1.2 : 1.6, 0));
-				shoot(context, connection, "bears-standing-close-" + names[i]);
+				take(context, connection, "bears-standing-close-" + names[i]);
 			}
 
 			// Back down, at dusk: a black bear has to keep its shape where the light is poor.
@@ -137,7 +139,7 @@ public final class BearsPictured implements FabricClientGameTest {
 			turn(server, bears, 40F);
 			server.runCommand("time set 12800");
 			Pictures.look(server, centre.add(0, 1.2, 16), centre.add(0, 0.8, 0));
-			shoot(context, connection, "bears-dusk");
+			take(context, connection, "bears-dusk");
 		}
 		context.waitTicks(10);
 	}
@@ -157,6 +159,16 @@ public final class BearsPictured implements FabricClientGameTest {
 	private static void shoot(ClientGameTestContext context, TestServerConnection connection, String name) {
 		context.waitTicks(15);
 		var shot = Pictures.shoot(context, connection, name);
+		System.out.println("[beets-bears test] picture " + shot.toAbsolutePath());
+	}
+
+	/** Settled and taken, but left in the run folder: these are for looking over a change, not for the readme. */
+	private static void take(ClientGameTestContext context, TestServerConnection connection, String name) {
+		context.waitTicks(15);
+		Pictures.settle(context, connection);
+		context.runOnClient(client -> client.gui.hud.getChat().clearMessages(false));
+		context.waitTick();
+		var shot = context.takeScreenshot(TestScreenshotOptions.of(name).withSize(Pictures.WIDTH, Pictures.HEIGHT).disableCounterPrefix());
 		System.out.println("[beets-bears test] picture " + shot.toAbsolutePath());
 	}
 }
