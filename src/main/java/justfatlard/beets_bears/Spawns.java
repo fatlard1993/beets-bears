@@ -14,11 +14,11 @@ public final class Spawns {
 	private Spawns() {}
 
 	/**
-	 * Rarer than the animals you farm and rarer than a wolf, because meeting one should be an
-	 * event. A pair at most: bears are not a herd.
+	 * Rarer than the animals you farm and about as common as a wolf: a forest wolf's weight is 5,
+	 * a taiga wolf's 8. A pair at most: bears are not a herd.
 	 */
-	private static final int BLACK_WEIGHT = 4;
-	private static final int BROWN_WEIGHT = 3;
+	private static final int BLACK_WEIGHT = 5;
+	private static final int BROWN_WEIGHT = 6;
 	private static final int MIN_GROUP = 1;
 	private static final int MAX_GROUP = 2;
 
