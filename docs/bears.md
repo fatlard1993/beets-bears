@@ -17,3 +17,7 @@ The black bear is the slighter animal: still heavy-set, but flat across the back
 Bears are rarer than the animals you farm and rarer than wolves, and come alone or in pairs. They are added to the [biomes](../README.md#the-three-bears) and nothing is taken away, so every animal that lived in those woods before still does.
 
 They spawn by the ordinary animal rule, grass and daylight, which is the same rule a polar bear falls back on anywhere outside the ice. Polar bear spawns are left exactly as they were.
+
+## With Follow Me
+
+With [Follow Me](https://github.com/fatlard1993/follow-me) installed, a player riding along behind somebody through a forest or a birch forest rides a black bear, and through old growth taiga a brown bear, cut down to a block and a bit across.
