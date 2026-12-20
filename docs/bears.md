@@ -21,3 +21,7 @@ They spawn by the ordinary animal rule, grass and daylight, which is the same ru
 ## With Follow Me
 
 With [Follow Me](https://github.com/fatlard1993/follow-me) installed, a player riding along behind somebody through a forest or a birch forest rides a black bear, and through old growth taiga a brown bear, cut down to a block and a bit across.
+
+## In PvP Dimensions' Guess who
+
+With [PvP Dimensions](https://github.com/fatlard1993/pvp-dimensions) installed, a black bear, a brown bear and a cub of either can each be drawn as a suspect in its **Guess who** game, standing frozen on its square among the vanilla mobs.
